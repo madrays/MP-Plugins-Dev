@@ -69,9 +69,9 @@ class HdhiveSign(_PluginBase):
     _current_trigger_type = None  # 保存当前执行的触发类型
 
     # 影巢站点配置
-    _site_url = "https://hdhive.online/"
-    _signin_api = "https://hdhive.online/api/customer/user/checkin"
-    _user_info_api = "https://hdhive.online/api/customer/user/info"
+    _site_url = "https://hdhive.com/"
+    _signin_api = "https://hdhive.com/api/customer/user/checkin"
+    _user_info_api = "https://hdhive.com/api/customer/user/info"
 
     def init_plugin(self, config: dict = None):
         # 停止现有任务
@@ -391,12 +391,12 @@ class HdhiveSign(_PluginBase):
                 return False, "Cookie中缺少'token'"
 
             user_id = None
-            referer = "https://hdhive.online/"
+            referer = "https://hdhive.com/"
             try:
                 decoded_token = jwt.decode(token, options={"verify_signature": False, "verify_exp": False})
                 user_id = decoded_token.get('sub')
                 if user_id:
-                    referer = f"https://hdhive.online/user/{user_id}"
+                    referer = f"https://hdhive.com/user/{user_id}"
             except Exception as e:
                 logger.warning(f"从Token中解析用户ID失败，将使用默认Referer: {e}")
 
@@ -406,7 +406,7 @@ class HdhiveSign(_PluginBase):
             headers = {
                 'User-Agent': ua,
                 'Accept': 'application/json, text/plain, */*',
-                'Origin': 'https://hdhive.online',
+                'Origin': 'https://hdhive.com',
                 'Referer': referer,
                 'Authorization': f'Bearer {token}',
             }
